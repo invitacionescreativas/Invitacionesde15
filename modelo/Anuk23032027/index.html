@@ -301,6 +301,11 @@ section{position:relative;padding:80px 22px;text-align:center}
 /* DRESS CODE */
 .dress-titulo{font-family:var(--script);font-size:clamp(3rem,12vw,4.4rem);white-space:nowrap;line-height:1}
 .dress-txt{font-family:var(--caps);font-size:clamp(1.8rem,7vw,2.3rem);letter-spacing:.08em;margin-top:8px}
+.dress-nota{font-family:var(--mano);font-size:1.2rem;color:var(--plata-claro);margin-top:14px}
+.colores-no{display:flex;justify-content:center;gap:18px;margin-top:12px;flex-wrap:wrap}
+.colores-no span{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--caps);font-size:1.05rem;letter-spacing:.08em;color:var(--suave)}
+.colores-no i{position:relative;width:38px;height:38px;border-radius:50%;border:2px solid rgba(238,242,250,.85);box-shadow:0 0 10px rgba(0,0,0,.4)}
+.colores-no i::after{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:#eef2fa;transform:rotate(45deg);box-shadow:0 0 4px rgba(0,0,0,.6)}
 .dress-sub{font-family:var(--mano);font-size:1.2rem;color:var(--suave);margin-top:8px}
 
 /* FORMULARIO */
@@ -503,6 +508,12 @@ footer .creditos{margin-top:30px;font-size:.75rem;letter-spacing:.15em;color:rgb
         <div class="icono"><img src="img/ico-corona.png" alt=""></div>
         <p class="dress-titulo">Dress Code</p>
         <p class="dress-txt plata">Elegante</p>
+        <p class="dress-nota">Colores reservados</p>
+        <div class="colores-no">
+          <span><i style="background:#1f4fd1"></i>Azul</span>
+          <span><i style="background:#8fd3f5"></i>Celeste</span>
+          <span><i style="background:#f4a7c4"></i>Rosa</span>
+        </div>
       </div>
     </div>
   </section>
