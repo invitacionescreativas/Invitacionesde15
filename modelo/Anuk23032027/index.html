@@ -328,6 +328,8 @@ input::placeholder,textarea::placeholder{color:rgba(185,198,228,.55)}
 .asistente{display:flex;gap:10px;align-items:center;margin-bottom:10px}
 .asistente input{flex:1}
 .asistente .quitar{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,208,222,.5);background:rgba(2,8,30,.6);color:var(--perla);font-size:1.3rem;cursor:pointer}
+.trampa{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.ya-enviado{font-family:var(--mano);font-size:1.1rem;color:var(--oro);text-align:center;margin:-6px 0 14px}
 .agregar{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:10px 18px;border-radius:30px;border:1px dashed rgba(238,242,250,.7);background:transparent;color:var(--plata-claro);font-family:var(--caps);font-size:1.15rem;letter-spacing:.08em;cursor:pointer}
 .total-personas{margin-top:10px;font-family:var(--caps);font-size:1.15rem;letter-spacing:.06em;color:var(--suave)}
 .contador{display:flex;align-items:center;gap:12px}
@@ -516,6 +518,7 @@ footer .creditos{margin-top:30px;font-size:.75rem;letter-spacing:.15em;color:rgb
       <p class="limite revelar r1">Hasta el 23 de febrero de 2027</p>
 
       <form id="formAsistencia" class="revelar r2" novalidate>
+        <input type="text" name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="campo">
           <span class="etiqueta">¿Vienen a la fiesta?</span>
           <div class="opciones">
@@ -531,6 +534,7 @@ footer .creditos{margin-top:30px;font-size:.75rem;letter-spacing:.15em;color:rgb
           <p class="total-personas" id="totalPersonas"></p>
         </div>
 
+        <p class="ya-enviado" id="yaA" hidden></p>
         <p class="aviso" id="avisoA" role="alert"></p>
         <div class="form-pie"><button class="btn" type="submit" id="btnEnviarA">Confirmar asistencia</button></div>
       </form>
@@ -554,6 +558,7 @@ footer .creditos{margin-top:30px;font-size:.75rem;letter-spacing:.15em;color:rgb
       <p class="confirmar-txt revelar r1">¿Tenés alguna restricción alimentaria? Avisanos así preparamos tu menú. Ej: celíaco, vegano, alérgico a…</p>
 
       <form id="formMenu" class="revelar r2" novalidate>
+        <input type="text" name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="campo">
           <label for="mNombre">Nombre y apellido</label>
           <input type="text" id="mNombre" name="nombre" autocomplete="name" placeholder="Ej: Sofía Gómez">
@@ -562,6 +567,7 @@ footer .creditos{margin-top:30px;font-size:.75rem;letter-spacing:.15em;color:rgb
           <label for="mRestriccion">Restricción alimentaria</label>
           <textarea id="mRestriccion" name="restriccion" placeholder="Escribí tu restricción o alergia"></textarea>
         </div>
+        <p class="ya-enviado" id="yaM" hidden></p>
         <p class="aviso" id="avisoM" role="alert"></p>
         <div class="form-pie"><button class="btn" type="submit" id="btnEnviarM">Enviar</button></div>
       </form>
@@ -878,7 +884,20 @@ footer .creditos{margin-top:30px;font-size:.75rem;letter-spacing:.15em;color:rgb
     }
   }
   const vencido = Date.now() > new Date(CONFIG.limiteConfirm).getTime();
-  const nombreValido = v => v.trim().split(/\s+/).length >= 2;
+
+  /* ---------- Validaciones ---------- */
+  // Nombre y apellido: al menos 2 palabras de 2+ letras (acepta tildes, ñ, apóstrofo y guion)
+  const RE_NOMBRE = /^[A-Za-zÀ-ÖØ-öø-ÿÑñ'’.\-]{2,}(\s+[A-Za-zÀ-ÖØ-öø-ÿÑñ'’.\-]{1,})+$/;
+  const limpiarNombre = v => v.trim().replace(/\s+/g, ' ');
+  const nombreValido = v => RE_NOMBRE.test(limpiarNombre(v));
+  const clave = v => limpiarNombre(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  // Recuerda en este celular lo que ya se envió (si no hay almacenamiento, sigue funcionando igual)
+  const memoria = {
+    leer(k){ try { return JSON.parse(localStorage.getItem(k)) || []; } catch(e){ return []; } },
+    sumar(k, lista){ try { const v = new Set([...this.leer(k), ...lista]); localStorage.setItem(k, JSON.stringify([...v])); } catch(e){} }
+  };
+  const K_ASIST = 'anuk15-asistencia', K_MENU = 'anuk15-menu';
+  let enviando = false;
 
   /* ---------- Formulario 1: Asistencia ---------- */
   const fA = $('formAsistencia'), lista = $('listaAsistentes');
@@ -895,7 +914,7 @@ footer .creditos{margin-top:30px;font-size:.75rem;letter-spacing:.15em;color:rgb
   function agregar(){
     const i = filas().length + 1;
     const d = document.createElement('div'); d.className = 'asistente';
-    d.innerHTML = '<input type="text" autocomplete="off" placeholder="Nombre y apellido (persona ' + i + ')" aria-label="Nombre y apellido persona ' + i + '">'
+    d.innerHTML = '<input type="text" autocomplete="off" maxlength="60" placeholder="Nombre y apellido (persona ' + i + ')" aria-label="Nombre y apellido persona ' + i + '">'
       + '<button type="button" class="quitar" aria-label="Quitar persona">×</button>';
     d.querySelector('.quitar').addEventListener('click', () => { d.remove(); actualizar(); });
     lista.appendChild(d); actualizar();
@@ -904,49 +923,72 @@ footer .creditos{margin-top:30px;font-size:.75rem;letter-spacing:.15em;color:rgb
   agregar();
   $('btnAgregar').addEventListener('click', () => agregar().focus());
   fA.querySelectorAll('input[name=asiste]').forEach(r => r.addEventListener('change', actualizar));
+  function avisoPrevioA(){
+    const ya = memoria.leer(K_ASIST);
+    $('yaA').hidden = !ya.length;
+    if (ya.length) $('yaA').textContent = 'Ya enviaste una confirmación desde este celular. Si la volvés a enviar con el mismo nombre, se actualiza (no se duplica).';
+  }
+  avisoPrevioA();
 
   fA.addEventListener('submit', async e => {
     e.preventDefault();
+    if (enviando) return;
     const aviso = $('avisoA'); aviso.textContent = '';
-    const nombres = filas().map(i => i.value.trim()).filter(Boolean);
-    if (!nombres.length){ aviso.textContent = 'Escribí al menos un nombre y apellido.'; filas()[0].focus(); return; }
-    const mal = filas().find(i => i.value.trim() && !nombreValido(i.value));
-    if (mal){ aviso.textContent = 'Escribí nombre y apellido de cada persona.'; mal.focus(); return; }
+    if (fA.web.value) return;                                   // robot
+    const campos = filas().filter(i => i.value.trim());
+    if (!campos.length){ aviso.textContent = 'Escribí al menos un nombre y apellido.'; filas()[0].focus(); return; }
+    const mal = campos.find(i => !nombreValido(i.value));
+    if (mal){ aviso.textContent = 'Escribí nombre y apellido de cada persona (solo letras).'; mal.focus(); return; }
+    const vistos = new Set();
+    const repetido = campos.find(i => { const k = clave(i.value); if (vistos.has(k)) return true; vistos.add(k); return false; });
+    if (repetido){ aviso.textContent = 'Hay un nombre repetido. Borrá uno de los dos.'; repetido.focus(); return; }
+    const nombres = campos.map(i => limpiarNombre(i.value));
     const datos = new URLSearchParams({ tipo:'asistencia', asiste:fA.asiste.value });
     nombres.forEach(n => datos.append('asistente', n));
-    const btn = $('btnEnviarA'); btn.disabled = true; btn.textContent = 'Enviando…';
+    const btn = $('btnEnviarA'); enviando = true; btn.disabled = true; btn.textContent = 'Enviando…';
     try{
       await enviar(datos);
+      memoria.sumar(K_ASIST, nombres.map(clave));
       fA.hidden = true;
       $('exitoATxt').textContent = fA.asiste.value === 'Sí'
         ? '¡Qué alegría! ' + (nombres.length === 1 ? 'Te espero' : 'Los espero') + ' el 23 de marzo para brillar juntos.'
         : 'Gracias por avisar. ¡Los voy a extrañar!';
       $('exitoA').classList.add('visible');
     } catch(err){ aviso.textContent = 'No se pudo enviar. Revisá tu conexión e intentá de nuevo.'; }
-    btn.disabled = false; btn.textContent = 'Confirmar asistencia';
+    enviando = false; btn.disabled = false; btn.textContent = 'Confirmar asistencia';
   });
   $('otraA').addEventListener('click', () => {
-    lista.innerHTML = ''; agregar(); fA.reset(); actualizar();
+    lista.innerHTML = ''; fA.reset(); agregar(); actualizar(); avisoPrevioA();
     $('exitoA').classList.remove('visible'); fA.hidden = false;
   });
 
   /* ---------- Formulario 2: Restricción alimentaria ---------- */
   const fM = $('formMenu');
   if (vencido){ fM.hidden = true; $('cerradoM').hidden = false; }
+  $('mNombre').maxLength = 60; $('mRestriccion').maxLength = 300;
+  function avisoPrevioM(){
+    const ya = memoria.leer(K_MENU);
+    $('yaM').hidden = !ya.length;
+    if (ya.length) $('yaM').textContent = 'Ya enviaste un menú especial desde este celular. Si lo volvés a enviar con el mismo nombre, se actualiza.';
+  }
+  avisoPrevioM();
   fM.addEventListener('submit', async e => {
     e.preventDefault();
+    if (enviando) return;
     const aviso = $('avisoM'); aviso.textContent = '';
-    const nombre = $('mNombre').value.trim(), restr = $('mRestriccion').value.trim();
-    if (!nombreValido(nombre)){ aviso.textContent = 'Escribí tu nombre y apellido.'; $('mNombre').focus(); return; }
-    if (!restr){ aviso.textContent = 'Contanos cuál es tu restricción.'; $('mRestriccion').focus(); return; }
-    const btn = $('btnEnviarM'); btn.disabled = true; btn.textContent = 'Enviando…';
+    if (fM.web.value) return;                                   // robot
+    const nombre = limpiarNombre($('mNombre').value), restr = $('mRestriccion').value.trim();
+    if (!nombreValido(nombre)){ aviso.textContent = 'Escribí tu nombre y apellido (solo letras).'; $('mNombre').focus(); return; }
+    if (restr.length < 3){ aviso.textContent = 'Contanos cuál es tu restricción.'; $('mRestriccion').focus(); return; }
+    const btn = $('btnEnviarM'); enviando = true; btn.disabled = true; btn.textContent = 'Enviando…';
     try{
       await enviar(new URLSearchParams({ tipo:'restriccion', nombre, restriccion:restr }));
+      memoria.sumar(K_MENU, [clave(nombre)]);
       fM.hidden = true; $('exitoM').classList.add('visible');
     } catch(err){ aviso.textContent = 'No se pudo enviar. Revisá tu conexión e intentá de nuevo.'; }
-    btn.disabled = false; btn.textContent = 'Enviar';
+    enviando = false; btn.disabled = false; btn.textContent = 'Enviar';
   });
-  $('otraM').addEventListener('click', () => { fM.reset(); $('exitoM').classList.remove('visible'); fM.hidden = false; });
+  $('otraM').addEventListener('click', () => { fM.reset(); avisoPrevioM(); $('exitoM').classList.remove('visible'); fM.hidden = false; });
 })();
 </script>
 </body>
