@@ -82,11 +82,14 @@
 
   .musica:focus-visible{outline:3px solid #c9a05c;outline-offset:3px}
 
-  .musica{position:fixed;right:16px;top:calc(16px + env(safe-area-inset-top));width:48px;height:48px;border-radius:50%;border:0;background:var(--bordo);cursor:pointer;
+  .musica{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;border:0;background:var(--bordo);cursor:pointer;
     display:none;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(110,15,15,.35);z-index:60}
-  .musica svg{width:22px;height:22px;fill:#fff}
-  .musica .play,.musica.pausada .pausa{display:none}
-  .musica.pausada .play{display:block}
+  .musica svg{width:30px;height:30px;fill:#fff}
+  .musica::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--bordo);animation:onda 1.8s ease-out infinite}
+  .musica.pausada::before{display:none}
+  @keyframes onda{from{transform:scale(1);opacity:.7}to{transform:scale(1.55);opacity:0}}
+  .musica .raya{display:none}
+  .musica.pausada .raya{display:block}
 
   /* ---------- pasos de la animación ---------- */
   .p1 .pista{opacity:0;animation:none}
@@ -236,9 +239,8 @@
   <p class="pista">Tocá el sobre para abrirlo</p>
 </div>
 
-<button class="musica" id="musica" type="button" aria-label="Pausar música">
-  <svg class="pausa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-  <svg class="play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>
+<button class="musica pausada" id="musica" type="button" aria-label="Reproducir música">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.6 20 1.5v14.2a3.3 3.3 0 1 1-2-3V6.3L11 7.6v10.6a3.3 3.3 0 1 1-2-3z"/><path class="raya" d="M3 2.5 21.5 21" stroke="#9b1415" stroke-width="5"/><path class="raya" d="M3 2.5 21.5 21" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
 </button>
 
 <main class="inv" id="inv" inert>
@@ -455,7 +457,8 @@
     if (abierto) return;
     abierto = true;
     // La música arranca con el toque: los celulares no permiten que suene sola
-    audio.play().then(() => { boton.style.display = "flex"; }).catch(() => {});
+    audio.play().catch(() => {});
+    boton.style.display = "flex";
     [["p1", 0], ["p2", 450], ["p3", 1500], ["p4", 3100]]
       .forEach(([paso, ms]) => setTimeout(() => escena.classList.add(paso), rapido ? 0 : ms));
     setTimeout(mostrar, rapido ? 300 : 5600);
