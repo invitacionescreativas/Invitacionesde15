@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Agostina y Diego · Nuestra boda</title>
+<meta name="claude:search" content="Invitación web de casamiento con hojas de eucalipto en acuarela y brillos dorados sobre papel claro. Un sobre verde salvia con lacre dorado se abre, suena la música y un telón descubre la tarjeta. Tiene cuenta regresiva, ceremonia y fiesta, asistencia, restricciones alimentarias, regalo, vestimenta, canciones, fotos e Instagram. Tarjeta digital de boda.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sábado 20 de febrero de 2027, 21:00 hs. Tocá para abrir la invitación.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eef4f2">
+<!-- VISTA PREVIA DE WHATSAPP: si cambiás la carpeta, cambiá también estas direcciones -->
+<link rel="icon" type="image/webp" href="lacre.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agostina y Diego · Nuestra boda">
+<meta property="og:description" content="Sábado 20 de febrero de 2027, 21:00 hs. Tocá para abrir la invitación.">
+<meta property="og:url" content="https://invitacionescreativas.github.io/Invitacionesde15/modelo/AgosYDiego20022027/">
+<meta property="og:image" content="https://invitacionescreativas.github.io/Invitacionesde15/modelo/AgosYDiego20022027/miniatura.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Vibes;src:url(vibes.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alex;src:url(alex.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alice;src:url(alice.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Montserrat;src:url(montserrat.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--verde:#4a6a5e;--oliva:#6f8743;--tinta:#4b4b4b;--linea:#c9d8d1;--papel:#eef4f2}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--papel) url(papel.webp) 50% 0/max(100%,760px) auto;color:var(--tinta);font:19px/1.55 Alice,Georgia,serif;text-align:center;overflow-x:clip}
+body.cerrada{overflow:hidden;height:100vh;height:100svh}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--verde);outline-offset:3px}
+
+/* ───────── SOBRE Y TELÓN ───────── */
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden}
+#intro.fuera{pointer-events:none}
+.telon{position:absolute;top:0;bottom:0;width:50.2%;overflow:hidden;background:var(--papel);will-change:transform;transition:transform 2.6s cubic-bezier(.6,.02,.25,1) .35s}
+.telon::after{content:"";position:absolute;inset:0;background:url(pliegues.webp) 0 0/280px 100% repeat-x;opacity:.5}
+.t-izq{left:0;transform-origin:0 50%;box-shadow:4px 0 18px rgba(40,60,52,.3)}
+.t-der{right:0;transform-origin:100% 50%;box-shadow:-4px 0 18px rgba(40,60,52,.3)}
+.esc{position:absolute;top:0;bottom:0;width:100vw;background:url(papel.webp) 50% 0/max(100%,760px) auto}
+.t-izq .esc{left:0}.t-der .esc{right:0}
+.esc img{position:absolute;max-width:none}
+.esc .ar{top:0;left:50%;width:max(100%,430px);max-width:760px;translate:-50% 0}
+.esc .hi{left:0;bottom:4%;height:min(42%,330px)}.esc .or{right:0;bottom:0;height:min(44%,400px)}
+.fuera .t-izq{transform:translateX(-46%) scaleX(.4)}
+.fuera .t-der{transform:translateX(46%) scaleX(.4)}
+.escena{--w:min(88vw,560px,88vh);position:relative;width:var(--w);transition:transform 1.3s cubic-bezier(.45,.05,.25,1)}
+.sobre{display:block;position:relative;width:100%;aspect-ratio:1400/980;padding:0;border:0;background:none;cursor:pointer;perspective:1500px;-webkit-tap-highlight-color:transparent}
+.sobre::before{content:"";position:absolute;inset:3% 1.5% 0;border-radius:6px;box-shadow:0 2px 4px rgba(30,46,40,.4),0 14px 22px -6px rgba(30,46,40,.42),0 40px 60px -14px rgba(30,46,40,.42)}
+.sobre>img,.solapa,.bolsillo{position:absolute;left:0;top:0;width:100%}
+.s-fondo{z-index:0}.bolsillo{z-index:2}.s-frente{z-index:3}.s-sombra{z-index:4;transition:opacity .55s .15s}
+.solapa{z-index:5;height:63%;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1.25s cubic-bezier(.5,.05,.3,1) .15s,z-index 0s .72s}
+.solapa>*{position:absolute;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.solapa .cara{inset:0;width:100%;height:100%}
+.solapa .dentro{transform:rotateX(180deg)}
+.lacre{width:27%;left:36.5%;bottom:-21%;filter:drop-shadow(0 3px 5px rgba(25,40,34,.45))}
+.bolsillo{left:3%;width:94%;top:-200%;height:300%;overflow:hidden}
+.tarjeta{position:absolute;left:0;top:68.4%;width:100%;border-radius:3px;box-shadow:0 -2px 14px rgba(30,46,40,.32);transition:transform 1.3s cubic-bezier(.35,0,.2,1) 1.05s}
+.toca{position:absolute;left:50%;top:calc(100% + 28px);translate:-50% 0;width:max-content;padding:9px 22px;background:#fff;border-radius:22px;box-shadow:0 3px 12px rgba(40,60,52,.26);transition:opacity .4s;animation:late 2.6s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.05)}}
+.abierto .escena{transform:translateY(17%)}
+.abierto .toca{opacity:0;animation:none}
+.abierto .solapa{transform:rotateX(180deg);z-index:1}
+.abierto .s-sombra{opacity:0}
+.abierto .tarjeta{transform:translateY(-56%)}
+#intro.fuera .escena{transform:translateY(24%) scale(1.3);opacity:0;transition:transform .9s ease-in,opacity .7s ease .1s}
+
+/* ───────── TARJETA ───────── */
+main{overflow-x:clip}
+section{position:relative;padding:0 max(7%,calc(50% - 300px))}
+.panel{position:relative;padding:52px 20px;background:rgba(255,255,255,.76);border:solid var(--linea);border-width:0 1px}
+.panel>*{position:relative;z-index:2}
+.deco{position:absolute;z-index:1;max-width:none;pointer-events:none}
+.deco.arr{top:0;left:50%;margin-left:max(-50%,-350px);width:min(100%,700px)}
+.izq{left:0;width:min(14.4%,130px)}.izq2{left:0;width:min(11%,100px)}.der{right:0;width:min(12%,110px)}
+.oro{right:0;width:min(40%,300px)}.oro.i{right:auto;left:0;transform:scaleX(-1)}
+h1,h2{font-weight:400}
+h2{font:400 clamp(39px,11vw,50px)/1.15 Vibes,cursive;color:var(--verde);text-wrap:balance}
+p{text-wrap:pretty}
+h2+*{margin-top:18px}
+.dir{font:20px/1.45 Montserrat,Arial,sans-serif}
+.icono{height:52px;margin:0 auto 16px}
+.adorno{width:min(48%,220px);margin:0 auto}
+.boton{display:flex;align-items:center;justify-content:center;width:min(100%,300px);min-height:50px;margin:26px auto 0;padding:9px 20px;border:0;border-radius:12px;background:#d9dcda;color:#141414;text-decoration:none;cursor:pointer;transition:background .2s}
+.boton:hover{background:#c8cdca}
+
+/* nombres */
+.nombres{position:relative;display:block;width:max-content;margin:0 auto;font:400 clamp(58px,17.4vw,104px)/1 Alex,cursive;color:#555152;-webkit-text-stroke:.018em #555152}
+.nombres span{display:block;position:relative;z-index:1}
+.nombres .n1{padding-right:1.15em}.nombres .n2{margin-top:-.06em;padding-left:1.35em}
+.nombres i{position:absolute;left:51%;top:50%;translate:-50% -52%;font:400 1.75em/1 Alice,serif;color:#dfe7df;-webkit-text-stroke:0}
+
+/* portada */
+.portada{min-height:100vh;min-height:100svh;display:grid;padding-top:clamp(66px,16.8vw,114px);padding-bottom:36px}
+.portada .panel{display:grid;align-content:center;padding:clamp(96px,25vw,170px) 22px 64px;border-width:1px;border-radius:14px}
+.frase{padding:0 10px;margin-top:34px;font-style:italic;color:#666;display:grid;gap:14px}
+.casamos{margin-top:28px;font-size:25px;color:var(--oliva)}
+.portada .adorno{position:absolute;left:50%;bottom:12px;translate:-50% 0;z-index:3;width:min(34%,190px)}
+
+/* fecha y cuenta regresiva */
+.cuando{padding:64px 22px 62px;color:#fff;background:#2f2a24 url(manos.webp) 50% 60%/cover;isolation:isolate}
+.cuando::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(28,24,20,.6)}
+.cuando h2{color:#fff;margin-top:34px}
+.fecha{display:block;width:min(100%,430px);margin:0 auto;overflow:visible;fill:#fff}
+.fecha line{stroke:#fff;stroke-width:1.2}
+.cuenta{display:grid;grid-template-columns:repeat(4,1fr);max-width:360px;margin:18px auto 0}
+.cuenta b{display:block;font-weight:400;font-size:40px;line-height:1.2;font-variant-numeric:lining-nums tabular-nums}
+.cuenta span{font-size:16px}
+
+/* ceremonia y fiesta */
+.lugar{padding-top:clamp(66px,16.8vw,114px)}
+.lugar .panel{border-top-width:1px;border-radius:14px 14px 0 0;padding-top:clamp(96px,25vw,170px)}
+.lugar h2+.dir{margin-top:14px}.lugar .dir+h2{margin-top:44px}
+.dir b{display:block;font-weight:400;font-size:24px;color:#333}
+
+/* formularios */
+form{display:grid;gap:15px;max-width:400px;margin:24px auto 0;text-align:left}
+label{display:grid;gap:5px;font-size:17px}
+input,select{width:100%;min-height:50px;padding:9px 13px;font-size:18px;background:#fff;border:1px solid #9db3a9;border-radius:10px}
+form .boton{margin-top:8px}
+.aviso{min-height:1.5em;text-align:center;font-size:17px}
+.aviso a{color:var(--verde)}
+.it{font-style:italic;color:#666;font-size:20px}.it+.it{margin-top:12px}
+
+/* fotos */
+.grande img{width:100%;max-width:680px;height:auto;margin:0 auto}
+.fotos{padding:26px 0 30px;background:#fff}
+.pista{max-width:680px;margin:0 auto;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pista::-webkit-scrollbar{display:none}
+.pista figure{flex:0 0 100%;scroll-snap-align:center;padding:0 7%}
+.pista img{width:100%;height:clamp(420px,122vw,760px);object-fit:cover}
+.pista .ap img{object-fit:contain}
+.mandos{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px}
+.mandos button{width:46px;height:46px;border:1px solid var(--linea);border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center}
+.mandos svg{width:20px;fill:none;stroke:var(--verde);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mandos i{width:11px;height:11px;border-radius:50%;background:#c4c8c6}.mandos i.on{background:#4b4b4b}
+
+/* regalo */
+.dato{margin-top:24px}
+.dato output{display:block;font-size:24px;color:#222;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.dato output.num{font:clamp(16px,4.7vw,21px)/1.6 Montserrat,Arial,sans-serif}
+.dato .boton{margin-top:8px;width:min(100%,220px)}
+.titular{margin-top:22px;font-size:17px}
+
+/* cierre */
+.insta{width:44px;margin:0 auto 22px;fill:none;stroke:var(--verde);stroke-width:1.7}
+.preparate{font-size:23px;line-height:1.5}
+.cierre{padding-bottom:0}
+.cierre .panel{padding:76px 20px 130px;background:none;border:0}
+.cierre .nombres{margin-top:80px}
+
+#musica{position:fixed;right:16px;bottom:16px;z-index:20;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--verde);color:#fff;box-shadow:0 0 0 2px #fff,0 4px 12px rgba(30,46,40,.4);cursor:pointer;display:grid;place-items:center}
+#musica svg{width:23px;fill:currentColor}
+.pausa,.suena .tri{display:none}.suena .pausa{display:block}
+
+/* ───────── ANIMACIONES ───────── */
+.portada .arr{transform-origin:50% 0;transition:transform 2.2s cubic-bezier(.2,.7,.2,1) .7s,opacity 1.2s ease .7s}
+.cerrada .portada .arr{transform:translateY(-45%);opacity:0}
+.portada .nombres span{clip-path:inset(-30% -30%);transition:clip-path 1.9s cubic-bezier(.45,.1,.4,1) 1.2s}
+.portada .nombres .n2{transition-delay:2.4s}
+.cerrada .portada .nombres span{clip-path:inset(-30% 130% -30% -30%)}
+.portada .frase,.portada .casamos,.portada .nombres i{transition:opacity 1.3s ease 2.6s}
+.cerrada .portada .frase,.cerrada .portada .casamos,.cerrada .portada .nombres i{opacity:0}
+.hoja{animation:mecer 7s ease-in-out infinite alternate}
+.izq,.izq2{transform-origin:0 50%}.der{transform-origin:100% 50%;animation-duration:8.5s}
+@keyframes mecer{from{rotate:-1.4deg}to{rotate:1.6deg}}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.ve{opacity:1;transform:none}
+#lluvia{position:fixed;inset:0;z-index:60;overflow:hidden;pointer-events:none}
+#lluvia img{position:absolute;top:-60px;animation:caer linear both}
+@keyframes caer{25%{transform:translate(38px,28vh) rotate(90deg) rotateY(70deg)}50%{transform:translate(-24px,56vh) rotate(170deg) rotateY(150deg)}75%{transform:translate(34px,84vh) rotate(260deg) rotateY(250deg)}100%{transform:translate(0,114vh) rotate(350deg) rotateY(360deg)}}
+@media(min-width:720px){.deco.arr{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 84%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 84%,transparent)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+<noscript><style>#intro,#musica{display:none!important}body.cerrada{overflow:auto;height:auto}</style></noscript>
+</head>
+<body class="cerrada">
+
+<!-- ═════════ SOBRE ═════════ -->
+<div id="intro">
+  <div class="telon t-izq"><div class="esc"><img class="ar" src="arriba.webp" alt=""><img class="hi" src="hojas-izq.webp" alt=""></div></div>
+  <div class="telon t-der"><div class="esc"><img class="ar" src="arriba.webp" alt=""><img class="or" src="oro.webp" alt=""></div></div>
+  <div class="escena">
+    <button class="sobre" id="abrir" type="button" aria-label="Abrir la invitación de Agostina y Diego">
+      <img class="s-fondo" src="sobre-fondo.webp" alt="">
+      <span class="bolsillo"><img class="tarjeta" src="tarjeta.webp" alt=""></span>
+      <img class="s-frente" src="sobre-frente.webp" alt="">
+      <img class="s-sombra" src="sobre-sombra.webp" alt="">
+      <span class="solapa"><img class="cara" src="solapa.webp" alt=""><img class="cara dentro" src="solapa-dentro.webp" alt=""><img class="lacre" src="lacre.webp" alt=""></span>
+    </button>
+    <p class="toca">Tocá el sobre para abrirlo</p>
+  </div>
+</div>
+
+<main id="contenido" inert>
+<!-- ═════════ PORTADA ═════════ -->
+<section class="portada">
+  <img class="deco arr" style="z-index:2" src="arriba.webp" alt="">
+  <img class="deco izq hoja" style="bottom:9%;margin-left:-3.5%" src="hojas-izq.webp" alt=""><img class="deco oro" style="bottom:0" src="oro.webp" alt="">
+  <div class="panel">
+    <h1 class="nombres" aria-label="Agostina y Diego"><i aria-hidden="true">&amp;</i><span class="n1">Agostina</span><span class="n2">Diego</span></h1>
+    <div class="frase">
+      <p>Después de 17 años, una hija y una vida compartida después… nos dimos cuenta de que todavía nos faltaba una cosa:</p>
+    </div>
+    <p class="casamos">¡CASARNOS!</p>
+    <div class="frase" style="margin-top:22px">
+      <p>Porque nunca es tarde para casarse con el amor de tu vida.</p>
+      <p>Hoy queremos celebrar nuestra historia y todo lo que nos queda por vivir. ¡Los esperamos para compartir este día tan especial!</p>
+    </div>
+  </div>
+  <img class="adorno" src="adorno.webp" alt="">
+</section>
+
+<!-- ═════════ FECHA Y CUENTA REGRESIVA ═════════ -->
+<section class="cuando">
+  <svg class="fecha" viewBox="0 0 430 160" role="img" aria-label="Sábado 20 de febrero de 2027, 21:00 hs">
+    <defs><path id="arco" d="M145 56Q215 14 285 56"/></defs>
+    <text font-family="Alice,serif" font-size="20" letter-spacing="1.5" text-anchor="middle"><textPath href="#arco" startOffset="50%">FEBRERO</textPath></text>
+    <line x1="4" y1="62" x2="152" y2="62"/><line x1="4" y1="96" x2="152" y2="96"/><line x1="278" y1="62" x2="426" y2="62"/><line x1="278" y1="96" x2="426" y2="96"/>
+    <g font-family="Alice,serif" text-anchor="middle"><text x="80" y="86" font-size="21" letter-spacing="2">SÁBADO</text><text x="352" y="86" font-size="21">21:00 HS</text><text x="216" y="146" font-size="26" letter-spacing="3">2027</text></g>
+    <text x="213" y="107" font-family="Alex,cursive" font-size="72" text-anchor="middle">20</text>
+  </svg>
+  <div id="bloque-cuenta">
+    <h2>Faltan</h2>
+    <div class="cuenta" role="timer"><div><b id="d">0</b><span>Días</span></div><div><b id="h">0</b><span>Horas</span></div><div><b id="m">0</b><span>Minutos</span></div><div><b id="s">0</b><span>Segundos</span></div></div>
+  </div>
+  <a class="boton" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda%20de%20Agostina%20y%20Diego&dates=20270220T210000/20270220T235900&ctz=America/Argentina/Buenos_Aires&location=Club%20Puerto">Agendar</a>
+</section>
+
+<!-- ═════════ CEREMONIA Y FIESTA ═════════ -->
+<section class="lugar">
+  <img class="deco arr" src="arriba.webp" alt="">
+  <div class="panel">
+    <img class="icono" src="i-copas.webp" alt="">
+    <h2>Ceremonia</h2>
+    <p class="dir"><b>Iglesia Católica</b>21:00 hs</p>
+    <h2>Fiesta</h2>
+    <p class="dir"><b>Club Puerto</b></p>
+  </div>
+</section>
+
+<!-- ═════════ ASISTENCIA ═════════ -->
+<section>
+  <img class="deco der hoja" style="top:40px" src="hojas-der.webp" alt=""><img class="deco oro i" style="top:20px" src="oro.webp" alt=""><img class="deco izq2 hoja" style="bottom:30px" src="hojas-izq2.webp" alt="">
+  <div class="panel">
+    <img class="adorno" src="adorno.webp" alt="" style="margin-bottom:30px">
+    <p class="it">¡Nos encantaría contar con tu asistencia!</p>
+    <p class="it">Por favor, confirmá con nombre y apellido hasta el 25 de enero de 2027.</p>
+    <form data-tipo="asistencia">
+      <label>Nombre y apellido<input id="a-nombre" name="nombre" required maxlength="80" autocomplete="name"></label>
+      <label>¿Venís?<select id="a-asiste" name="asiste" required><option value="">Elegí una opción</option><option>Asisto</option><option>No asisto</option></select></label>
+      <button class="boton">Confirmar asistencia</button>
+      <p class="aviso" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ═════════ RESTRICCIÓN ALIMENTARIA ═════════ -->
+<section>
+  <img class="deco oro" style="bottom:0" src="oro.webp" alt="">
+  <div class="panel">
+    <img class="icono" src="i-menu.webp" alt="">
+    <h2>Restricción Alimentaria</h2>
+    <p>Si hay algo que no podés comer, contanos.</p>
+    <form data-tipo="restriccion">
+      <label>Nombre y apellido<input id="r-nombre" name="nombre" required maxlength="80" autocomplete="name"></label>
+      <label>¿Qué restricción tenés?<input id="r-cual" name="restriccion" required maxlength="200" autocomplete="off"></label>
+      <button class="boton">Enviar restricción</button>
+      <p class="aviso" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<figure class="grande"><img src="foto4.webp" width="960" height="1280" alt="Agostina y Diego con su hija en brazos"></figure>
+
+<!-- ═════════ REGALO ═════════ -->
+<section>
+  <img class="deco der hoja" style="top:10px" src="hojas-der.webp" alt=""><img class="deco izq hoja" style="top:26%" src="hojas-izq.webp" alt=""><img class="deco oro" style="bottom:0" src="oro.webp" alt="">
+  <div class="panel">
+    <img class="icono" src="i-regalo.webp" alt="">
+    <h2>Regalo</h2>
+    <p>Su presencia es nuestro mayor regalo. Si desean hacernos un obsequio, les dejamos nuestros datos.</p>
+    <div class="dato">Alias<output id="alias">agos.y.diego</output><button class="boton" type="button" data-copiar="alias">Copiar alias</button></div>
+    <div class="dato">CVU<output class="num" id="cvu">0000003100082892305494</output><button class="boton" type="button" data-copiar="cvu">Copiar CVU</button></div>
+    <p class="titular">A nombre de<br>Agostina Daniela Casalino Geloso</p>
+  </div>
+</section>
+
+<!-- ═════════ VESTIMENTA ═════════ -->
+<section>
+  <img class="deco izq2 hoja" style="top:20px" src="hojas-izq2.webp" alt="">
+  <div class="panel">
+    <img class="icono" src="i-traje.webp" alt="">
+    <h2>Código de Vestimenta</h2>
+    <p style="font-size:22px">Elegante sport</p>
+  </div>
+</section>
+
+<!-- ═════════ CANCIONES ═════════ -->
+<section>
+  <img class="deco oro i" style="bottom:0" src="oro.webp" alt=""><img class="deco der hoja" style="bottom:20px" src="hojas-der.webp" alt="">
+  <div class="panel">
+    <img class="icono" src="i-musica.webp" alt="">
+    <h2>Sugerir Canciones</h2>
+    <p>Ayudanos a armar la playlist de la fiesta. ¿Qué canción no puede faltar?</p>
+    <form data-tipo="cancion">
+      <label>Canción y artista<input id="c-tema" name="cancion" required maxlength="120" autocomplete="off"></label>
+      <label>Tu nombre<input id="c-nombre" name="nombre" required maxlength="80" autocomplete="name"></label>
+      <button class="boton">Sugerir canción</button>
+      <p class="aviso" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ═════════ FOTOS ═════════ -->
+<section class="fotos" aria-label="Fotos de Agostina y Diego">
+  <div class="pista" id="pista" tabindex="0">
+    <figure><img src="foto1.webp" alt="Agostina y Diego abrazados, en sus primeros años juntos"></figure>
+    <figure class="ap"><img src="foto2.webp" alt="Agostina y Diego abrazados en una fiesta"></figure>
+    <figure><img src="foto3.webp" alt="Agostina y Diego esperando a su hija"></figure>
+  </div>
+  <div class="mandos"><button type="button" id="ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><i class="on"></i><i></i><i></i><button type="button" id="sig" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</section>
+
+<!-- ═════════ INSTAGRAM Y CIERRE ═════════ -->
+<section class="cierre">
+  <img class="deco izq hoja" style="top:30%" src="hojas-izq.webp" alt=""><img class="deco der hoja" style="top:16%" src="hojas-der.webp" alt=""><img class="deco oro" style="bottom:0" src="oro.webp" alt="">
+  <div class="panel">
+    <svg class="insta" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.3 6.7h.01" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <p class="preparate">¡PREPARATE PARA<br>NUESTRO GRAN DÍA!</p>
+    <p style="margin-top:14px">Compartí tus fotos y videos de la boda con nosotros en Instagram.</p>
+    <a class="boton" target="_blank" rel="noopener" href="https://www.instagram.com/boda_agosydiego">@boda_agosydiego</a>
+    <p class="nombres"><i aria-hidden="true">&amp;</i><span class="n1">Agostina</span><span class="n2">Diego</span></p>
+  </div>
+</section>
+</main>
+
+<!-- Único reproductor: el botón flotante -->
+<button id="musica" type="button" aria-label="Reproducir música" hidden><svg class="tri" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="pausa" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+<!-- La canción: poné el archivo musica.mp3 en esta misma carpeta -->
+<audio id="audio" src="musica.mp3" loop preload="auto"></audio>
+
+<script>
+{
+const WHATSAPP = "5493382572237";                       // a dónde llegan los formularios
+const FECHA = new Date("2027-02-20T21:00:00-03:00");    // cuenta regresiva
+
+const $ = s => document.querySelector(s), body = document.body;
+const intro = $("#intro"), audio = $("#audio"), musica = $("#musica"), contenido = $("#contenido");
+const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* Aparecer al bajar */
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const ojo = new IntersectionObserver(v => v.forEach(e => { if (e.isIntersecting) { e.target.classList.add("ve"); ojo.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll("section:not(.portada) .panel > *").forEach(e => { e.classList.add("rv"); ojo.observe(e); });
+}
+
+/* Hojas que caen al abrir */
+function soltarHojas() {
+  const caja = document.createElement("div"); caja.id = "lluvia"; caja.setAttribute("aria-hidden", "true");
+  const azar = (a, b) => a + Math.random() * (b - a);
+  for (let i = 0; i < 16; i++) { const h = new Image(); h.src = i % 2 ? "hoja1.webp" : "hoja2.webp"; h.alt = ""; h.style.cssText = `left:${azar(-2, 94)}%;width:${azar(18, 38)}px;animation-duration:${azar(6, 11)}s;animation-delay:${azar(0, 4)}s`; caja.append(h); }
+  body.append(caja); setTimeout(() => caja.remove(), 16000);
+}
+
+/* Sobre → telón → tarjeta. La música arranca sola al tocar el sobre */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+scrollTo(0, 0);
+$("#abrir").addEventListener("click", () => {
+  if (intro.classList.contains("abierto")) return;
+  intro.classList.add("abierto");
+  audio.play().catch(() => {});
+  setTimeout(() => { intro.classList.add("fuera"); body.classList.remove("cerrada"); contenido.inert = false; musica.hidden = false; if (!quieto) soltarHojas(); }, quieto ? 700 : 2900);
+  setTimeout(() => intro.remove(), quieto ? 1000 : 6000);
+});
+
+/* Botón flotante de música */
+audio.onplay = audio.onpause = () => { const s = !audio.paused; musica.classList.toggle("suena", s); musica.setAttribute("aria-label", s ? "Pausar música" : "Reproducir música"); };
+musica.onclick = () => audio.paused ? audio.play().catch(() => {}) : audio.pause();
+let sonaba = false;
+document.addEventListener("visibilitychange", () => { if (document.hidden) { sonaba = !audio.paused; audio.pause(); } else if (sonaba) audio.play().catch(() => {}); });
+
+/* Cuenta regresiva */
+let reloj;
+const contar = () => {
+  const t = Math.floor((FECHA - Date.now()) / 1000);
+  if (t <= 0) { $("#bloque-cuenta").innerHTML = "<h2>¡Llegó el día!</h2>"; clearInterval(reloj); return; }
+  $("#d").textContent = Math.floor(t / 86400); $("#h").textContent = Math.floor(t % 86400 / 3600); $("#m").textContent = Math.floor(t % 3600 / 60); $("#s").textContent = t % 60;
+};
+reloj = setInterval(contar, 1000); contar();
+
+/* Carrusel */
+const pista = $("#pista"), puntos = [...document.querySelectorAll(".mandos i")]; let actual = 0;
+const ir = i => pista.scrollTo({ left: (i + puntos.length) % puntos.length * pista.clientWidth, behavior: quieto ? "auto" : "smooth" });
+pista.addEventListener("scroll", () => { actual = Math.round(pista.scrollLeft / pista.clientWidth); puntos.forEach((p, i) => p.classList.toggle("on", i === actual)); }, { passive: true });
+pista.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); ir(actual + (e.key === "ArrowRight" ? 1 : -1)); } });
+$("#ant").onclick = () => ir(actual - 1);
+$("#sig").onclick = () => ir(actual + 1);
+
+/* Copiar alias y CVU */
+document.querySelectorAll("[data-copiar]").forEach(b => { const txt = b.textContent; b.addEventListener("click", async () => {
+  const caja = document.getElementById(b.dataset.copiar);
+  try { await navigator.clipboard.writeText(caja.textContent.trim()); b.textContent = "¡Copiado!"; }
+  catch (e) { getSelection().selectAllChildren(caja); b.textContent = "Mantené apretado"; }
+  setTimeout(() => b.textContent = txt, 2500);
+}); });
+
+/* Formularios → WhatsApp */
+const MENSAJE = {
+  asistencia: d => `¡Hola! Respondo a la invitación de la boda de Agostina y Diego.\n*Nombre:* ${d.nombre}\n*Asistencia:* ${d.asiste}`,
+  restriccion: d => `¡Hola! Aviso una restricción alimentaria para la boda de Agostina y Diego.\n*Nombre:* ${d.nombre}\n*Restricción:* ${d.restriccion}`,
+  cancion: d => `¡Hola! Sugiero una canción para la boda de Agostina y Diego.\n*Canción:* ${d.cancion}\n*Nombre:* ${d.nombre}`
+};
+document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => {
+  e.preventDefault();
+  const datos = Object.fromEntries(new FormData(f)), aviso = f.querySelector(".aviso"), a = document.createElement("a");
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAJE[f.dataset.tipo](datos))}`;
+  a.target = "_blank"; a.rel = "noopener"; a.textContent = "tocá acá";
+  aviso.replaceChildren("En WhatsApp, tocá enviar. Si no se abrió, ", a, ".");
+  a.click();
+}));
+}
+</script>
+</body>
+</html>
